@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 캠퍼스 심방</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FDFBF0; /* 웜톤 베이지 */
+            --point-color: #5D4037; /* 짙은 브라운 (텍스트 및 포인트) */
+            --accent-color: #E6D5B8; /* 버튼 및 레이어 포인트 */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Nanum Gothic', sans-serif;
+            color: var(--point-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 헤더 디자인 (제목 수정) */
+        header {
+            text-align: center;
+            padding: 25px 0 15px 0; /* 상단 여백 약간 조정 */
+            width: 100%;
+        }
+        .sub-title {
+            font-size: 18px; /* 기존 14px -> 18px로 확대 */
+            font-weight: 700;
+            opacity: 0.9;
+            margin-bottom: 6px; /* 아래 제목과의 간격 약간 조정 */
+        }
+        .main-title {
+            font-size: 36px; /* 기존 28px -> 36px로 확대 */
+            font-weight: 800;
+            letter-spacing: -1.5px; /* 글자 간격 약간 좁힘 */
+        }
+
+        /* 이미지 컨테이너 (슬라이드) */
+        .content-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            aspect-ratio: 3 / 4.2; /* 이미지 비율에 맞춤 */
+            margin-bottom: 20px;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .slide-container img {
+            display: none; /* 기본적으로 숨김 */
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #fff;
+        }
+
+        .slide-container img.active {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 하단 컨트롤러 */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--accent-color);
+            color: var(--point-color);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:active { background-color: #D6C5A8; }
+
+        /* 공유하기 버튼 디자인 수정 */
+        .share-btn {
+            background-color: var(--point-color);
+            color: #fff;
+            padding: 8px; /* 세로 길이를 줄이기 위해 패딩 축소 (기존 12px -> 8px) */
+            font-size: 14px; /* 버튼 크기에 맞춰 폰트도 약간 조정 */
+            margin-bottom: 40px;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .page-indicator {
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="sub-title">청년Acts&Bridge</div>
+        <div class="main-title">2026 캠퍼스심방</div>
+    </header>
+
+    <div class="page-indicator" id="indicator">1 / 7</div>
+
+    <div class="content-wrapper">
+        <div class="slide-container" id="slide-box" onclick="nextSlide()">
+            <img src="1.png" class="active" alt="페이지 1">
+            <img src="2.png" alt="페이지 2">
+            <img src="3.png" alt="페이지 3">
+            <img src="4.png" alt="페이지 4">
+            <img src="5.png" alt="페이지 5">
+            <img src="6.png" alt="페이지 6">
+            <img src="7.png" alt="페이지 7">
+        </div>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">이전</button>
+        <button onclick="nextSlide()">다음</button>
+    </div>
+
+    <button class="share-btn" onclick="sharePage()">사이트 공유하기</button>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container img');
+        const indicator = document.getElementById('indicator');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            indicator.innerText = `${currentSlide + 1} / ${slides.length}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+            } else {
+                currentSlide = 0; // 마지막에서 다음 누르면 처음으로
+            }
+            updateSlide();
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // 공유 기능
+        function sharePage() {
+            if (navigator.share) {
+                navigator.share({
+                    title: '2026 캠퍼스심방',
+                    text: '거기에 계신다, 우리 하나님께서',
+                    url: window.location.href,
+                }).catch(console.error);
+            } else {
+                alert("이 브라우저는 공유 기능을 지원하지 않습니다. 주소를 복사해주세요!");
+            }
+        }
+    </script>
+</body>
+</html>
